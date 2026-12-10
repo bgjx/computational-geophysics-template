@@ -94,7 +94,7 @@ Run `just` to list every recipe. The most used:
 --------------
 ### Documentation
 
-The docs are built with [Sphinx](https://www.sphinx-doc.org) (Furo theme, MyST, autodoc) and published to GitHub Pages by `.github/workflows/docs.yml` on every push to `main`. Enable it once under **Settings → Pages → Source: GitHub Actions**.
+The docs are built with [Sphinx](https://www.sphinx-doc.org) (Furo theme, MyST, autodoc) and published to GitHub Pages by `.github/workflows/docs.yml` when a version tag is pushed (`git tag v0.1.0 && git push origin v0.1.0`). Enable it once under **Settings → Pages → Source: GitHub Actions**, and under **Settings → Environments → github-pages** allow deployments from `v*` tags.
 
 ```bash
     just docs         # build into docs/_build/html (warnings are errors)

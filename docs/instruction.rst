@@ -103,10 +103,19 @@ Building these docs
    just docs         # one-off build into docs/_build/html
    just docs-live    # live-reloading server on http://127.0.0.1:8000
 
-The build treats warnings as errors, so a broken cross-reference fails CI. The
-documentation is published to GitHub Pages by ``.github/workflows/docs.yml`` on
-every push to ``main``. Enable it once under *Settings -> Pages -> Source:
-GitHub Actions*.
+The build treats warnings as errors, so a broken cross-reference fails the build. The
+documentation is published to GitHub Pages by ``.github/workflows/docs.yml`` when a
+version tag is pushed:
+
+.. code-block:: bash
+
+   git tag v0.1.0
+   git push origin v0.1.0
+
+Enable it once under *Settings -> Pages -> Source: GitHub Actions*, and under
+*Settings -> Environments -> github-pages* allow deployments from ``v*`` tags.
+Run ``just docs`` locally before tagging, since pushes to branches do not build the
+docs.
 
 To document a new module, add a ``docs/reference/<module>.rst`` page and list it in
 ``docs/reference/index.rst``.
