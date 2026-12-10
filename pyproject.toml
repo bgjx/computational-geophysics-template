@@ -71,8 +71,8 @@ packages = ["src/geoapp"]
 link-mode = "copy"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--cov=geoapp --cov-report=term-missing"
+testpaths = ["tests", "src"]
+addopts = "--cov=geoapp --cov-report=term-missing --doctest-modules --ignore=src/geoapp/db"
 markers = [
     "integration: needs external services such as the local PostGIS database",
 ]
