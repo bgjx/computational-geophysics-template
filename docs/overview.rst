@@ -32,6 +32,7 @@ Package layout
      - Filtering, resampling, rotation, gridding, quality control.
    * - :mod:`geoapp.modeling`
      - Forward modelling, inversion, ray tracing and other numerical methods.
+       Includes example pydantic rock models (:mod:`geoapp.modeling.rocks`).
    * - :mod:`geoapp.visualization`
      - Sections, maps, spectra and diagnostic plots.
    * - :mod:`geoapp.db`
@@ -56,7 +57,7 @@ Optional dependencies
 ---------------------
 
 Only the numerical and geospatial core (NumPy, SciPy, pandas, xarray, Matplotlib,
-pyproj, Shapely, GeoPandas) is installed by default. Everything else is an opt-in
+pyproj, Shapely, GeoPandas, pydantic) is installed by default. Everything else is an opt-in
 extra:
 
 .. list-table::
