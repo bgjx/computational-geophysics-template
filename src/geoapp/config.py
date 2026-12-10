@@ -26,6 +26,7 @@ class Paths:
     tables: Path = field(init=False)
 
     def __post_init__(self) -> None:
+        """Derive every directory from ``root``."""
         set_ = object.__setattr__  # frozen dataclass
         set_(self, "configs", self.root / "configs")
         set_(self, "data_raw", self.root / "data" / "raw")
