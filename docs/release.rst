@@ -5,8 +5,8 @@ All notable changes are listed here, newest first. The project follows
 `Semantic Versioning <https://semver.org>`_ and the layout of
 `Keep a Changelog <https://keepachangelog.com>`_.
 
-0.1.1
-----------
+v0.1.1
+------
 
 Stable first release.
 
@@ -21,8 +21,8 @@ Added
   ``Shale`` and ``Limestone`` subclasses, as a small example of validated models.
 * ``pydantic`` as a core dependency; ruff enforces NumPy docstrings (``D`` rules).
 
-0.1.0
------
+v0.1.0
+------
 
 Initial template release.
 
