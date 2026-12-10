@@ -8,6 +8,8 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from pydantic import BaseModel
+
 from geoapp import __version__
 
 # -- Project information ----------------------------------------------------
@@ -38,7 +40,9 @@ nitpicky = True
 # sqlalchemy.Engine is the public alias; the inventory only lists sqlalchemy.engine.Engine.
 nitpick_ignore = [("py:class", "sqlalchemy.Engine")]
 # numpy documents DTypeLike as py:data, which py:class cross-references cannot match.
-nitpick_ignore_regex = [(r"py:class", r"(numpy\.typing\.)?DTypeLike")]
+nitpick_ignore_regex = [
+    (r"py:class", r"(numpy\.typing\.)?DTypeLike"),
+]
 
 # -- Autodoc / autosummary / napoleon ---------------------------------------
 
@@ -49,6 +53,7 @@ autodoc_preserve_defaults = True
 autodoc_default_options = {
     "members": True,
     "show-inheritance": True,
+    "exclude-members": "model_config",
 }
 # Docstrings follow the NumPy convention only (enforced by ruff, see ruff.toml).
 napoleon_numpy_docstring = True
@@ -83,6 +88,7 @@ intersphinx_mapping = {
     "geopandas": ("https://geopandas.org/en/stable/", None),
     "matplotlib": ("https://matplotlib.org/stable/", None),
     "sqlalchemy": ("https://docs.sqlalchemy.org/en/20/", None),
+    "pydantic": ("https://docs.pydantic.dev/latest/", None),
 }
 
 # -- MyST (Markdown) ---------------------------------------------------------
@@ -91,8 +97,14 @@ myst_enable_extensions = ["colon_fence", "deflist"]
 myst_heading_anchors = 3
 
 
-def _hide_absolute_paths(app, what, name, obj, options, signature, return_annotation):
-    """Keep the machine-specific ``PROJECT_ROOT`` value out of rendered signatures."""
+def _clean_signature(app, what, name, obj, options, signature, return_annotation):
+    """Tidy signatures before they are rendered."""
+    # Pydantic generates __init__ from the fields; the raw signature is full of
+    # Annotated[...]/FieldInfo noise, and the fields are documented under
+    # Parameters in the class docstring instead.
+    if what == "class" and isinstance(obj, type) and issubclass(obj, BaseModel):
+        return "(**data)", None
+    # Keep the machine-specific PROJECT_ROOT value out of rendered signatures.
     if signature:
         signature = re.sub(
             r"(?:Posix|Windows)Path\('[^']*'\)", "PROJECT_ROOT", signature
@@ -101,7 +113,7 @@ def _hide_absolute_paths(app, what, name, obj, options, signature, return_annota
 
 
 def setup(app):
-    app.connect("autodoc-process-signature", _hide_absolute_paths)
+    app.connect("autodoc-process-signature", _clean_signature)
 
 
 # -- HTML output -------------------------------------------------------------
