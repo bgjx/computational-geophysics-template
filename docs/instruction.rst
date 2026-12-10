@@ -117,5 +117,24 @@ Enable it once under *Settings -> Pages -> Source: GitHub Actions*, and under
 Run ``just docs`` locally before tagging, since pushes to branches do not build the
 docs.
 
+.. _releasing:
+
+Releasing
+---------
+
+The version lives only in ``pyproject.toml``. ``geoapp.__version__`` and the docs
+title read it from the installed package, so there is nothing else to edit:
+
+.. code-block:: bash
+
+   just bump minor           # or patch / major; updates pyproject.toml and uv.lock
+   # add a section for the new version to docs/release.rst
+   git commit -am "release v0.2.0"
+   git tag v0.2.0
+   git push origin main v0.2.0
+
+The tag name is the version with a ``v`` prefix, and it triggers the docs
+deployment described above.
+
 To document a new module, add a ``docs/reference/<module>.rst`` page and list it in
 ``docs/reference/index.rst``.

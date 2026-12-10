@@ -64,6 +64,11 @@ run script *args:
 init-project name package:
     python3 scripts/init_project.py {{name}} {{package}}
 
+# bump the version in pyproject.toml and uv.lock (patch, minor, major; e.g. `just bump minor`)
+bump part="patch":
+    uv version --bump {{part}} --no-sync
+    uv sync --all-extras
+
 # remove caches and build artefacts
 clean:
     rm -rf .pytest_cache .ruff_cache .coverage htmlcov build dist docs/_build

@@ -83,6 +83,7 @@ Run `just` to list every recipe. The most used:
     just fmt          # format code
     just test         # pytest with coverage
     just docs         # build the Sphinx docs into docs/_build/html
+    just bump minor   # bump the version in pyproject.toml (patch/minor/major)
     just docs-live    # serve docs on :8000 with auto-reload
     just lab          # JupyterLab on :8888
     just up           # start dev container + PostGIS
