@@ -37,19 +37,27 @@ default_role = "py:obj"
 nitpicky = True
 # sqlalchemy.Engine is the public alias; the inventory only lists sqlalchemy.engine.Engine.
 nitpick_ignore = [("py:class", "sqlalchemy.Engine")]
+# numpy documents DTypeLike as py:data, which py:class cross-references cannot match.
+nitpick_ignore_regex = [(r"py:class", r"(numpy\.typing\.)?DTypeLike")]
 
 # -- Autodoc / autosummary / napoleon ---------------------------------------
 
 autosummary_generate = True
 autodoc_member_order = "bysource"
-autodoc_typehints = "description"
+autodoc_typehints = "signature"
 autodoc_preserve_defaults = True
 autodoc_default_options = {
     "members": True,
     "show-inheritance": True,
 }
+# Docstrings follow the NumPy convention only (enforced by ruff, see ruff.toml).
 napoleon_numpy_docstring = True
-napoleon_google_docstring = True
+napoleon_google_docstring = False
+napoleon_preprocess_types = True
+autodoc_type_aliases = {
+    "np.ndarray": "numpy.ndarray",
+    "DTypeLike": "numpy.typing.DTypeLike",
+}
 
 # Optional extras that may be missing when the docs are built.
 autodoc_mock_imports = [
