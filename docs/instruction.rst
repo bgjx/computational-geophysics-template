@@ -109,8 +109,8 @@ version tag is pushed:
 
 .. code-block:: bash
 
-   git tag v0.1.0
-   git push origin v0.1.0
+   git tag v0.1.1
+   git push origin v0.1.1
 
 Enable it once under *Settings -> Pages -> Source: GitHub Actions*, and under
 *Settings -> Environments -> github-pages* allow deployments from ``v*`` tags.
