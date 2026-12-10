@@ -1,0 +1,93 @@
+"""Sphinx configuration for computational-geophysics-template.
+
+Build with ``just docs`` (or ``uv run sphinx-build -W --keep-going -b html docs docs/_build/html``).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+from geoapp import __version__
+
+# -- Project information ----------------------------------------------------
+
+project = "computational-geophysics-template"
+author = "Arham Zakki Edelo"
+copyright = f"{date.today().year}, {author}"  # noqa: A001
+release = __version__
+version = ".".join(release.split(".")[:2])
+
+# -- General configuration --------------------------------------------------
+
+extensions = [
+    "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.viewcode",
+    "myst_parser",
+    "sphinx_copybutton",
+]
+
+source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
+root_doc = "index"
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+default_role = "py:obj"
+nitpicky = True
+# sqlalchemy.Engine is the public alias; the inventory only lists sqlalchemy.engine.Engine.
+nitpick_ignore = [("py:class", "sqlalchemy.Engine")]
+
+# -- Autodoc / autosummary / napoleon ---------------------------------------
+
+autosummary_generate = True
+autodoc_member_order = "bysource"
+autodoc_typehints = "description"
+autodoc_preserve_defaults = True
+autodoc_default_options = {
+    "members": True,
+    "show-inheritance": True,
+}
+napoleon_numpy_docstring = True
+napoleon_google_docstring = True
+
+# Optional extras that may be missing when the docs are built.
+autodoc_mock_imports = [
+    "sqlalchemy",
+    "geoalchemy2",
+    "psycopg",
+    "obspy",
+    "segyio",
+    "rasterio",
+    "rioxarray",
+    "plotly",
+    "cartopy",
+]
+
+# -- Cross-references to other projects -------------------------------------
+
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
+    "xarray": ("https://docs.xarray.dev/en/stable/", None),
+    "geopandas": ("https://geopandas.org/en/stable/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
+    "sqlalchemy": ("https://docs.sqlalchemy.org/en/20/", None),
+}
+
+# -- MyST (Markdown) ---------------------------------------------------------
+
+myst_enable_extensions = ["colon_fence", "deflist"]
+myst_heading_anchors = 3
+
+# -- HTML output -------------------------------------------------------------
+
+html_theme = "furo"
+html_title = f"{project} {release}"
+html_static_path = ["_static"]
+html_theme_options = {
+    "source_repository": "https://github.com/bgjx/computational-geophysics-template",
+    "source_branch": "main",
+    "source_directory": "docs/",
+}
