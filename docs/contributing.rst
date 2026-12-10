@@ -22,9 +22,11 @@ Docstring style
 ---------------
 
 Docstrings use the `NumPy convention
-<https://numpydoc.readthedocs.io/en/latest/format.html>`_ (Google style also works).
-Type hints are rendered in the parameter descriptions automatically, so do not
-repeat them in the text.
+<https://numpydoc.readthedocs.io/en/latest/format.html>`_ only. Ruff enforces it
+(``pydocstyle`` rules with ``convention = "numpy"``) and Google style is not rendered.
+Document every parameter as ``name : type``, with Parameters, Returns, Raises and
+Examples sections where they apply. See :mod:`geoapp.processing.matrices` for a
+reference example. Examples are doctests and run with the tests.
 
 .. code-block:: python
 
@@ -33,9 +35,9 @@ repeat them in the text.
 
        Parameters
        ----------
-       data
+       data : numpy.ndarray
            Input traces, shape ``(n_traces, n_samples)``.
-       low, high
+       low, high : float
            Corner frequencies in Hz.
 
        Returns
