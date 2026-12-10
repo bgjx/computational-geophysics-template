@@ -5,6 +5,7 @@ Build with ``just docs`` (or ``uv run sphinx-build -W --keep-going -b html docs 
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from geoapp import __version__
@@ -80,6 +81,20 @@ intersphinx_mapping = {
 
 myst_enable_extensions = ["colon_fence", "deflist"]
 myst_heading_anchors = 3
+
+
+def _hide_absolute_paths(app, what, name, obj, options, signature, return_annotation):
+    """Keep the machine-specific ``PROJECT_ROOT`` value out of rendered signatures."""
+    if signature:
+        signature = re.sub(
+            r"(?:Posix|Windows)Path\('[^']*'\)", "PROJECT_ROOT", signature
+        )
+    return signature, return_annotation
+
+
+def setup(app):
+    app.connect("autodoc-process-signature", _hide_absolute_paths)
+
 
 # -- HTML output -------------------------------------------------------------
 
