@@ -27,6 +27,12 @@ Contact the developer: Arham Zakki Edelo (edelo.arham@gmail.com)
 * [Contributing](#Contributing)
 * [Report Bugs](#Report-Bugs)
 
+
+--------------
+### Links
+
+- **Documentation**: [Visit Docs Page](https://bgjx.github.io/computational-geophysics-template/)
+
 --------------
 ### Using the Template
 
