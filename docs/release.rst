@@ -13,6 +13,11 @@ Added
 
 * Sphinx documentation (Furo theme, MyST, autodoc) published to GitHub Pages.
 * ``just docs``, ``just docs-live`` and ``just docs-clean`` recipes.
+* ``geoapp.processing.matrices.zeros_matrix``, the reference example for NumPy-style
+  docstrings and doctests.
+* ``geoapp.modeling.rocks``: pydantic ``SedimentaryRock`` parent with ``Sandstone``,
+  ``Shale`` and ``Limestone`` subclasses, as a small example of validated models.
+* ``pydantic`` as a core dependency; ruff enforces NumPy docstrings (``D`` rules).
 
 0.1.0
 -----
