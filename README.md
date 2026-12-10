@@ -109,31 +109,17 @@ API pages are generated from the NumPy-style docstrings in `src/geoapp`; to docu
 ```text
     .
     ├── .devcontainer/        # VS Code devcontainer (extensions, settings, post-create)
-    ├── .github/workflows/    # CI: ruff + pytest against a PostGIS service
-    ├── configs/              # Run configurations (YAML/INI/TOML), velocity/parameter presets
-    ├── data/
-    │   ├── raw/              # Immutable source data
-    │   ├── interim/          # Intermediate artefacts, caches
-    │   ├── processed/        # Analysis-ready datasets, DB dumps
-    │   └── external/         # Third-party reference data (DEMs, GIS layers, catalogs)
-    ├── db/init/              # SQL bootstrap for PostGIS (extensions, schemas, tables)
-    ├── docs/                 # Sphinx documentation (conf.py, *.rst, reference/)
-    ├── models/
-    │   ├── velocity/         # Velocity / earth models
-    │   └── checkpoints/      # Trained ML model weights
+    ├── .github/workflows/    # CI (ruff + pytest) and docs publishing
+    ├── configs/              # Run configurations (YAML/INI/TOML), parameter presets
+    ├── data/                 # raw, interim, processed, external (git-ignored)
+    ├── db/                   # SQL bootstrap for PostGIS
+    ├── docs/                 # Sphinx documentation
+    ├── models/               # Velocity / earth models, trained ML weights
     ├── notebooks/            # Exploratory notebooks (not linted)
-    ├── results/
-    │   ├── figures/          # Generated plots
-    │   └── tables/           # Generated tables / catalogs
-    ├── scripts/              # One-off and CLI scripts (init_project.py)
-    ├── src/geoapp/
-    │   ├── io/               # Format readers/writers (SEG-Y, miniSEED, GeoTIFF, CSV)
-    │   ├── processing/       # Filtering, resampling, rotation, gridding, QC
-    │   ├── modeling/         # Forward modelling, inversion, ray tracing
-    │   ├── visualization/    # Plotting helpers
-    │   ├── db/               # PostGIS engine/helpers
-    │   └── config.py         # Project paths and environment settings
-    ├── tests/                # pytest suite (tests/data for small fixtures)
+    ├── results/              # Generated figures and tables (git-ignored)
+    ├── scripts/              # One-off and CLI scripts
+    ├── src/                  # Python package: io, processing, modeling, visualization, db
+    ├── tests/                # pytest suite
     ├── Dockerfile
     ├── docker-compose.yml    # dev container (app) + PostGIS (db)
     ├── justfile
@@ -179,7 +165,7 @@ Below are the building blocks the template is prepared for:
 - **4. Visualization**: Matplotlib, Plotly, Cartopy, JupyterLab.
 - **5. Quality**: ruff linting/formatting, pytest with coverage, CI on every push.
 
-Only the core dependencies (numpy, scipy, pandas, xarray, matplotlib, pyproj, shapely, geopandas) are installed by default; everything else is an opt-in extra.
+Only the core dependencies (numpy, scipy, pandas, xarray, matplotlib, pyproj, shapely, geopandas, pydantic) are installed by default; everything else is an opt-in extra.
 
 --------------
 ### References
