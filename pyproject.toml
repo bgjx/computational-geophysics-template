@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "computational-geophysics-template"
-version = "0.1.0"
+version = "0.1.1"
 description = "Template for computational geophysics applications"
 readme = "README.md"
 authors = [{name = "Arham Zakki Edelo", email = "edelo.arham@gmail.com"}]
