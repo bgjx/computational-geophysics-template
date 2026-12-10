@@ -5,8 +5,10 @@ All notable changes are listed here, newest first. The project follows
 `Semantic Versioning <https://semver.org>`_ and the layout of
 `Keep a Changelog <https://keepachangelog.com>`_.
 
-Unreleased
+0.1.1
 ----------
+
+Stable first release.
 
 Added
 ^^^^^
