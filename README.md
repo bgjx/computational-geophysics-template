@@ -26,7 +26,6 @@ Contact the developer: Arham Zakki Edelo (edelo.arham@gmail.com)
 * [References](#References)
 * [Contributing](#Contributing)
 * [Report Bugs](#Report-Bugs)
-* [Support](#Support)
 
 --------------
 ### Using the Template
@@ -233,20 +232,3 @@ If you encounter any issues, please report them here: [Report Bugs](https://gith
 - A detailed description of the bug, including steps to reproduce it and any error messages.
 
 Your contributions is crucial for improving the tool!
-
---------------
-### Support
-
-If you are willing to support this project, you also can donate using the following cryptocurrency addresses:
-
-- **Bitcoin (BTC)**: `bc1q57uun0dxct4lzk96p3htgcxumm5s97rk2xjdt2`
-    <div align='left'>
-        <img src="docs/wallet_address/btc_qr_address.png" alt="Bitcoin QR Code" width="150">
-    </div>
-
-- **Ethereum (ETH)**: `0x341f9913d0A998bEFbd127823457977d70C0B201`
-    <div align='left'>
-        <img src="docs/wallet_address/eth_qr_address.png" alt="Ethereum QR Code" width="150">
-    </div>
-
-- For fiat donations, please use [GitHub Sponsors](https://github.com/sponsors/bgjx).
